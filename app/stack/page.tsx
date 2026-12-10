@@ -55,8 +55,8 @@ export default function StackPage() {
             </h1>
 
             <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
-              Here is the stack of languages, frameworks, cloud services, and
-              developer tooling I rely on daily to ship reliable software.
+              The languages, frameworks, and tools I actually reach for when
+              building projects.
             </p>
           </div>
         </FadeUp>
@@ -170,8 +170,8 @@ export default function StackPage() {
                 Want to talk tech or build something?
               </h3>
               <p className="text-xs text-muted-foreground">
-                Always happy to talk about Linux, AI pipelines, or software
-                architecture.
+                Always down to talk about Linux, random side projects, or web
+                dev.
               </p>
             </div>
             <Link

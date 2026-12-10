@@ -55,9 +55,8 @@ export default function ContactPage() {
             </h1>
 
             <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
-              I&apos;m looking for summer 2026 internships where I can work on
-              real products, write code, and learn from a strong engineering
-              &amp; product team.
+              I&apos;m looking for internships and entry-level roles where I can
+              work on real products, write code, and learn from a strong team.
             </p>
           </div>
         </FadeUp>
@@ -77,7 +76,7 @@ export default function ContactPage() {
                 Open for Internships
               </div>
               <p className="text-xs text-muted-foreground">
-                Summer 2026 · Remote or Chennai
+                Internships &amp; new roles · Remote or Chennai
               </p>
             </div>
           </FadeUp>

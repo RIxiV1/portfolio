@@ -185,8 +185,8 @@ export default function Page() {
                 </div>
               </div>
               <p className={sectionIntro}>
-                Most started because something annoyed me and I wanted to build
-                a cleaner solution.
+                A handful of tools and web apps I&apos;ve designed, built, and
+                shipped.
               </p>
             </header>
           </FadeUp>
@@ -231,8 +231,8 @@ export default function Page() {
                 </Link>
               </div>
               <p className={sectionIntro}>
-                From researching and building healthtech tools during my
-                internship, to shipping agentic AI pipelines.
+                From building a healthcare tool during my internship to
+                experimenting with n8n and LLM workflows.
               </p>
             </header>
 

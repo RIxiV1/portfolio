@@ -206,8 +206,8 @@ export default function JourneyPage() {
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     Tools shouldn&apos;t be dead weight until you hand over an
-                    API key or credit card. Products should offer immediate
-                    value for free, with advanced options as optional upgrades.
+                    API key or credit card. Software should be useful right out
+                    of the box, with extra keys or setup staying optional.
                   </p>
                 </div>
               </div>
