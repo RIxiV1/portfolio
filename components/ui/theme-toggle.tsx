@@ -33,7 +33,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center overflow-hidden rounded-full border border-border/80 text-foreground transition-all hover:border-foreground/40 hover:text-foreground hover:shadow-md"
+      className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center overflow-hidden rounded-full border border-border/80 text-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
     >
       {!mounted ? (
         <span className="inline-flex">

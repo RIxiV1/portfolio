@@ -138,7 +138,7 @@ const allProjects: SiteProject[] = [
         },
       ],
       outcome:
-        'Live app with candidate dashboard, candidate rubric scoring, and structured interview feedback.',
+        'Live app with a candidate dashboard, rubric scoring, and structured feedback.',
     },
   },
   {
@@ -160,7 +160,7 @@ const allProjects: SiteProject[] = [
       problem:
         'Every finance app demands bank credentials to scrape transactions. I wanted a simple tool for people who prefer manually logging subscriptions without handing over account access.',
       approach:
-        'Built with React and Supabase, prioritizing security with PostgreSQL RLS and designing a delightful, responsive mobile-first UI.',
+        'Built with React and Supabase, locking down user data with PostgreSQL RLS and keeping the UI fast on mobile.',
       decisions: [
         {
           title: 'Zero bank integration',
@@ -230,63 +230,66 @@ export const siteConfig = {
   stackCategories: [
     {
       name: 'Languages & Core',
-      description: 'The tools I reach for to build logic that actually works.',
+      description: 'Languages I use day to day.',
       items: [
         {
           name: 'TypeScript',
-          role: 'Daily driver for typed web apps and interfaces',
+          role: 'Typed React components, API routes, and config',
         },
         {
           name: 'JavaScript (ES6+)',
-          role: 'Browser extensions, DOM manipulation, scripting',
+          role: 'Browser extensions, DOM scripting, and tooling',
         },
         {
           name: 'Python',
-          role: 'Data scripts, automation, AI agent experiments',
+          role: 'Scripting, automation, and AI experiments',
         },
         {
           name: 'Bash / Shell',
-          role: 'Automation, Linux scripting, quick server tooling',
+          role: 'Linux scripts, server setup, and quick automation',
         },
         {
           name: 'SQL (PostgreSQL)',
-          role: 'Relational data modeling and Row-Level Security policies',
+          role: 'Queries, schemas, and Row-Level Security',
         },
       ],
     },
     {
       name: 'Frontend & Frameworks',
-      description: 'Building fast, responsive web interfaces.',
+      description: 'Frameworks and styling for the web.',
       items: [
-        { name: 'React', role: 'Component architecture and state management' },
+        { name: 'React', role: 'Components and client state' },
         {
           name: 'Next.js 16 (App Router)',
-          role: 'Server components, SSG, routing, SEO',
+          role: 'App Router, server components, static generation',
         },
         {
           name: 'Tailwind CSS',
-          role: 'Design systems, micro-interactions, responsive design',
+          role: 'Layout, responsive styling, dark/light themes',
         },
         {
           name: 'Motion (Framer)',
-          role: 'Smooth fluid animations and layout transitions',
+          role: 'Page transitions and scroll animations',
         },
         {
           name: 'Web Extensions (Manifest V3)',
-          role: 'Shadow DOM isolation, background service workers',
+          role: 'Shadow DOM isolation and background service workers',
         },
       ],
     },
     {
       name: 'Backend & Infrastructure',
-      description: 'Databases, security rules, and serverless backends.',
+      description: 'Databases, auth, and backend tooling.',
       items: [
-        { name: 'Supabase', role: 'Auth, Edge functions, PostgreSQL hosting' },
+        {
+          name: 'Supabase',
+          role: 'Auth, Edge functions, and Postgres hosting',
+        },
         {
           name: 'PostgreSQL & RLS',
-          role: 'Multi-tenant data isolation at the DB layer',
+          role: 'Row-level data isolation in Postgres',
         },
-        { name: 'Node.js', role: 'Backend APIs and serverless workflows' },
+        { name: 'Node.js', role: 'Backend APIs and serverless routes' },
         {
           name: 'MongoDB',
           role: 'Document storage for log parsing experiments',
@@ -295,7 +298,7 @@ export const siteConfig = {
     },
     {
       name: 'AI & Machine Learning Tooling',
-      description: 'Practical AI integration without the hype.',
+      description: 'LLM APIs, local models, and OCR.',
       items: [
         {
           name: 'Gemini API',
@@ -303,7 +306,7 @@ export const siteConfig = {
         },
         {
           name: 'Ollama & Local LLMs',
-          role: 'Local inference and privacy-first document analysis',
+          role: 'Running models locally for testing and offline parsing',
         },
         {
           name: 'Tesseract.js OCR',
@@ -311,23 +314,23 @@ export const siteConfig = {
         },
         {
           name: 'LangChain / n8n',
-          role: 'Agentic workflow automation and prompt chaining',
+          role: 'Prompt workflows and webhook automation',
         },
       ],
     },
     {
       name: 'System & Workflow',
-      description: 'My daily developer environment.',
+      description: 'OS, version control, and daily tools.',
       items: [
         {
           name: 'Linux / Arch',
-          role: 'Preferred OS environment for deep tweaking and terminal speed',
+          role: 'Daily OS for dev work and tinkering',
         },
         {
           name: 'Git & GitHub',
-          role: 'Version control, open-source projects, PR workflows',
+          role: 'Version control and hosting project repos',
         },
-        { name: 'Figma', role: 'UI wireframing and product prototyping' },
+        { name: 'Figma', role: 'Quick wireframes and UI mockups' },
         {
           name: 'Postman & Insomnia',
           role: 'API testing and payload debugging',
@@ -344,18 +347,14 @@ export const siteConfig = {
       org: 'ForMen Digital Clinic — Remote',
       period: 'Mar 2026 — Jul 2026',
       description:
-        "I worked on a healthcare product from research through implementation. I built an AI tool that reads complicated men's health blood reports and explains them in plain English so patients don't panic.",
-      details: {
-        actions: [
-          'Talked through the core problem before writing any code',
-          'Worked on the PRD to figure out what actually mattered',
-          'Designed parts of the user experience',
-          'Built the actual product',
-          "Iterated based on what was (and wasn't) working",
-        ],
-        learned:
-          'Building something is easy compared to deciding what should be built.',
-      },
+        "Worked on a tool that parses men's health blood reports and explains the numbers in plain English so patients aren't left guessing.",
+      actions: [
+        'Figured out what patients actually struggled with before writing code',
+        'Helped write the PRD to scope the first version',
+        'Designed the upload flow and result breakdown UI',
+        'Built the PDF parsing and OCR flow in the browser',
+        'Tested against messy real-world lab PDFs and fixed edge cases',
+      ],
     },
     {
       role: 'Certificate Program — Product Management & Agentic AI',
@@ -371,7 +370,13 @@ export const siteConfig = {
       description:
         'A course where I learned the basics of distributed processing and how large-scale data systems actually work.',
     },
-  ],
+  ] as Array<{
+    role: string
+    org: string
+    period: string
+    description: string
+    actions?: string[]
+  }>,
 
   education: {
     degree: 'B.Tech, Information Technology',

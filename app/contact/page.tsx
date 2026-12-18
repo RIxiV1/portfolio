@@ -1,28 +1,31 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Mail,
-  Copy,
-  Check,
-  Sparkles,
-  MapPin,
-  Clock,
-} from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Copy, Check, MapPin } from 'lucide-react'
 import { siteConfig } from '@/data/site'
 import { ContactForm } from '@/components/ui/contact-form'
 import { FadeUp } from '@/components/ui/fade-up'
 
 export default function ContactPage() {
   const [copied, setCopied] = useState(false)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(siteConfig.email)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+    }
+  }, [])
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(siteConfig.email)
+      setCopied(true)
+      if (timerRef.current) clearTimeout(timerRef.current)
+      timerRef.current = setTimeout(() => setCopied(false), 2000)
+    } catch {
+      window.location.href = `mailto:${siteConfig.email}`
+    }
   }
 
   return (
@@ -42,7 +45,7 @@ export default function ContactPage() {
           <div className="space-y-4 max-w-2xl">
             <div className="flex items-center gap-3">
               <span className="font-mono text-xs uppercase tracking-widest text-accent">
-                04 / Connect
+                04 / Contact
               </span>
               <span className="h-px w-8 bg-border" aria-hidden="true" />
               <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
@@ -51,7 +54,7 @@ export default function ContactPage() {
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground">
-              Let&apos;s Build Something.
+              Get in touch.
             </h1>
 
             <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
@@ -64,15 +67,12 @@ export default function ContactPage() {
         {/* Availability Card & Fast Contact */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
           <FadeUp delay={0.05}>
-            <div className="rounded-2xl border border-border/80 bg-elevated/40 p-5 backdrop-blur-sm space-y-2 h-full">
+            <div className="rounded-2xl border border-border/80 bg-elevated/80 p-5 space-y-2 h-full">
               <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                 Current Status
               </span>
               <div className="flex items-center gap-2 pt-1 font-medium text-positive text-sm">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inset-0 rounded-full bg-positive/60 motion-safe:animate-ping" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-positive" />
-                </span>
+                <span className="h-2 w-2 rounded-full bg-positive" />
                 Open for Internships
               </div>
               <p className="text-xs text-muted-foreground">
@@ -82,7 +82,7 @@ export default function ContactPage() {
           </FadeUp>
 
           <FadeUp delay={0.1}>
-            <div className="rounded-2xl border border-border/80 bg-elevated/40 p-5 backdrop-blur-sm space-y-2 h-full">
+            <div className="rounded-2xl border border-border/80 bg-elevated/80 p-5 space-y-2 h-full">
               <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                 Location
               </span>
@@ -95,7 +95,7 @@ export default function ContactPage() {
           </FadeUp>
 
           <FadeUp delay={0.15}>
-            <div className="rounded-2xl border border-border/80 bg-elevated/40 p-5 backdrop-blur-sm space-y-2 h-full flex flex-col justify-between">
+            <div className="rounded-2xl border border-border/80 bg-elevated/80 p-5 space-y-2 h-full flex flex-col justify-between">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                   Direct Email
@@ -125,7 +125,7 @@ export default function ContactPage() {
 
         {/* Contact Form Container */}
         <FadeUp delay={0.2}>
-          <div className="mt-12 rounded-3xl border border-border/80 bg-elevated/50 p-6 sm:p-8 md:p-10 backdrop-blur-md shadow-[var(--card-shadow)] space-y-6">
+          <div className="mt-12 rounded-3xl border border-border/80 bg-elevated/85 p-6 sm:p-8 md:p-10 shadow-[var(--card-shadow)] space-y-6">
             <div className="space-y-1">
               <h2 className="font-display text-2xl font-semibold text-foreground">
                 Send a Message
@@ -143,7 +143,7 @@ export default function ContactPage() {
         <div className="mt-14 space-y-4">
           <FadeUp delay={0.25}>
             <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-              Other Channels
+              Elsewhere
             </span>
             <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
               {siteConfig.socials.map(({ icon: Icon, href, label, handle }) => (
@@ -152,7 +152,7 @@ export default function ContactPage() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-xl border border-border/70 bg-elevated/30 p-4 transition-all hover:border-accent/40 hover:bg-elevated/60"
+                  className="group flex items-center justify-between rounded-xl border border-border/70 bg-elevated/70 p-4 transition-colors hover:border-accent/40 hover:bg-elevated"
                 >
                   <div className="flex items-center gap-3">
                     <Icon className="h-4 w-4 text-accent" />

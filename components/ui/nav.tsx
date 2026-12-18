@@ -54,9 +54,9 @@ export function Nav() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
+        'fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-200',
         scrolled || open
-          ? 'border-b border-border/60 bg-background/95 backdrop-blur-xl'
+          ? 'border-b border-border/60 bg-background/90 backdrop-blur-md'
           : 'bg-transparent',
       )}
     >
@@ -144,7 +144,7 @@ export function Nav() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.15 }}
               onClick={() => setOpen(false)}
-              className="fixed inset-0 top-[65px] bg-background/60 backdrop-blur-sm z-40 md:hidden"
+              className="fixed inset-0 top-[65px] bg-background/70 z-40 md:hidden"
               aria-hidden="true"
             />
             <motion.div
@@ -153,7 +153,7 @@ export function Nav() {
               animate={{ opacity: 1, y: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={{ duration: 0.16, ease: 'easeOut' }}
-              className="relative z-50 border-b border-border/60 bg-background/98 backdrop-blur-xl md:hidden"
+              className="relative z-50 border-b border-border/60 bg-background/98 md:hidden"
             >
               <ul className="mx-auto flex max-w-6xl flex-col px-6 pb-4">
                 {siteConfig.navLinks.map((l) => {

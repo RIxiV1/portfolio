@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { Nav } from '@/components/ui/nav'
+import { MotionProvider } from '@/components/ui/motion-provider'
 import { siteConfig } from '@/data/site'
 import './globals.css'
 
@@ -100,12 +101,12 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <div className="fixed inset-0 -z-50 bg-background" />
-        <div className="dot-grid pointer-events-none fixed inset-0 -z-40 opacity-[0.04] dark:opacity-[0.08]" />
-        <div className="spotlight pointer-events-none fixed inset-x-0 top-0 -z-40 h-[70vh]" />
-        <div className="grain pointer-events-none fixed inset-0 -z-30 opacity-[0.04] mix-blend-soft-light dark:opacity-[0.05]" />
-        <Nav />
-        {children}
+        <div className="dot-grid pointer-events-none fixed inset-0 -z-40 opacity-[0.04] [contain:strict] dark:opacity-[0.08]" />
+        <div className="spotlight pointer-events-none fixed inset-x-0 top-0 -z-40 h-[70vh] [contain:strict]" />
+        <MotionProvider>
+          <Nav />
+          {children}
+        </MotionProvider>
         <Analytics />
       </body>
     </html>

@@ -1,11 +1,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Dancing_Script } from 'next/font/google'
-import { ArrowUpRight, ArrowDown, Download } from 'lucide-react'
+import { ArrowUpRight, ArrowDown, CheckCircle2, Download } from 'lucide-react'
 import { siteConfig } from '@/data/site'
 import { FadeUp } from '@/components/ui/fade-up'
 import { Stagger, StaggerItem } from '@/components/ui/reveal'
-import { MagneticLink } from '@/components/ui/magnetic-link'
 import { ContactForm } from '@/components/ui/contact-form'
 import { ProjectsGrid } from '@/components/ui/work-stack-link'
 import { Signature } from '@/components/ui/signature'
@@ -28,26 +27,12 @@ function SectionEyebrow({ index, label }: { index: string; label: string }) {
   )
 }
 
-function SectionAction({ href, children }: { href: string; children: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group inline-flex shrink-0 items-center gap-1 whitespace-nowrap pb-1 font-mono text-xs text-muted-foreground transition-colors hover:text-accent"
-    >
-      {children}
-      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-    </a>
-  )
-}
-
-const GITHUB_URL = 'https://github.com/RIxiV1'
-
 export default function Page() {
+  const featuredExperience = siteConfig.experience[0]
+
   return (
     <main id="main" tabIndex={-1} className="relative outline-none">
-      {/* ── HERO — editorial, Meow-inspired ──────────────────── */}
+      {/* ── HERO ──────────────────────────────────────────── */}
       <section
         id="home"
         className="relative mx-auto flex min-h-svh max-w-6xl items-center px-6 pt-24 pb-16"
@@ -85,12 +70,12 @@ export default function Page() {
 
           {/* CTAs */}
           <StaggerItem className="flex flex-wrap items-center gap-4">
-            <MagneticLink
+            <Link
               href="/projects"
-              className="inline-flex items-center gap-2 border border-foreground bg-foreground px-6 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-background transition-all duration-200 hover:bg-foreground/90"
+              className="inline-flex items-center gap-2 border border-foreground bg-foreground px-6 py-3 font-mono text-sm font-semibold uppercase tracking-wider text-background transition-colors duration-200 hover:bg-foreground/90"
             >
               View Work
-            </MagneticLink>
+            </Link>
             <a
               href={siteConfig.resumeUrl}
               download
@@ -155,7 +140,6 @@ export default function Page() {
             width={160}
             height={130}
             className="w-full h-auto object-contain dark:invert"
-            loading="eager"
           />
         </div>
 
@@ -177,7 +161,7 @@ export default function Page() {
             <header className="space-y-3">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
                 <div className="space-y-2">
-                  <SectionEyebrow index="01" label="Selected Work" />
+                  <SectionEyebrow index="01" label="Projects" />
                   <h2 className={sectionHeading}>Things I&apos;ve built.</h2>
                 </div>
                 <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground pb-2">
@@ -199,9 +183,9 @@ export default function Page() {
             <div className="flex justify-center pt-4">
               <Link
                 href="/projects"
-                className="group inline-flex items-center gap-2 rounded-full border border-border/80 bg-elevated/50 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-widest text-foreground backdrop-blur-sm transition-all duration-300 hover:border-accent hover:bg-elevated hover:text-accent shadow-md"
+                className="group inline-flex items-center gap-2 rounded-full border border-border/80 bg-elevated/85 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-widest text-foreground transition-colors duration-200 hover:border-accent hover:bg-elevated hover:text-accent shadow-sm"
               >
-                View Full Projects Directory &amp; Filters
+                All Projects
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
@@ -219,69 +203,73 @@ export default function Page() {
             <header className="space-y-3">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
                 <div className="space-y-2">
-                  <SectionEyebrow index="02" label="Background" />
+                  <SectionEyebrow index="02" label="Experience" />
                   <h2 className={sectionHeading}>Where I&apos;ve been.</h2>
                 </div>
                 <Link
                   href="/journey"
                   className="font-mono text-xs uppercase tracking-widest text-accent hover:underline flex items-center gap-1 pb-2"
                 >
-                  Full Journey &amp; PRDs{' '}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  Full timeline <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
               <p className={sectionIntro}>
-                From building a healthcare tool during my internship to
-                experimenting with n8n and LLM workflows.
+                Internship, coursework, and things I&apos;ve picked up along the
+                way.
               </p>
             </header>
 
-            {/* Featured Internship Spotlight */}
-            <div className="rounded-3xl border border-border/80 bg-elevated/50 p-6 md:p-8 backdrop-blur-md shadow-[var(--card-shadow)]">
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between border-b border-border/50 pb-4">
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-accent font-semibold">
-                    FEATURED INTERNSHIP
+            {/* Recent Experience */}
+            {featuredExperience && (
+              <div className="rounded-3xl border border-border/80 bg-elevated/85 p-6 md:p-8 shadow-[var(--card-shadow)]">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between border-b border-border/50 pb-4">
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-accent font-semibold">
+                      RECENT INTERNSHIP
+                    </span>
+                    <h3 className="font-display text-2xl font-semibold text-foreground mt-1">
+                      {featuredExperience.role}
+                    </h3>
+                    <p className="text-sm font-medium text-muted-foreground">
+                      {featuredExperience.org}
+                    </p>
+                  </div>
+                  <span className="font-mono text-xs text-subtle-foreground">
+                    {featuredExperience.period}
                   </span>
-                  <h3 className="font-display text-2xl font-semibold text-foreground mt-1">
-                    Product &amp; Development Intern
-                  </h3>
-                  <p className="text-sm font-medium text-muted-foreground">
-                    ForMen Digital Clinic — Remote
-                  </p>
                 </div>
-                <span className="font-mono text-xs text-subtle-foreground">
-                  Mar 2026 — Jul 2026
-                </span>
-              </div>
 
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                <p className="leading-relaxed text-muted-foreground text-sm md:text-base">
-                  I worked on a healthcare product from research through
-                  implementation. I built an AI tool that reads complicated
-                  men&apos;s health blood reports and explains them in plain
-                  English so patients don&apos;t panic.
-                </p>
-
-                <div className="rounded-2xl border border-border/60 bg-muted/30 p-5 space-y-2">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-accent font-semibold">
-                    What I Learned
-                  </span>
-                  <p className="text-sm font-medium text-foreground/90">
-                    &ldquo;Building something is easy compared to deciding what
-                    should be built.&rdquo;
-                  </p>
-                  <div className="pt-2">
+                <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                  <div className="space-y-4">
+                    <p className="leading-relaxed text-muted-foreground text-sm md:text-base">
+                      {featuredExperience.description}
+                    </p>
                     <Link
                       href="/journey"
                       className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline"
                     >
-                      Read the full story &amp; breakdown →
+                      See full timeline →
                     </Link>
                   </div>
+
+                  {featuredExperience.actions && (
+                    <div className="rounded-2xl border border-border/60 bg-muted/30 p-5 space-y-3">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-accent font-semibold">
+                        What I worked on
+                      </span>
+                      <ul className="space-y-2 text-sm text-muted-foreground">
+                        {featuredExperience.actions.map((action) => (
+                          <li key={action} className="flex items-start gap-2">
+                            <CheckCircle2 className="h-4 w-4 text-accent shrink-0 mt-0.5" />
+                            <span className="text-foreground/90">{action}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </FadeUp>
       </section>
@@ -291,7 +279,7 @@ export default function Page() {
         <FadeUp>
           <div className="space-y-10">
             <header className="space-y-2">
-              <SectionEyebrow index="03" label="Perspective" />
+              <SectionEyebrow index="03" label="About" />
               <h2 className={sectionHeading}>A little about me.</h2>
             </header>
             <div className="grid gap-10 md:grid-cols-[280px_1fr] md:gap-14">
@@ -333,7 +321,7 @@ export default function Page() {
                     <p key={i}>{p}</p>
                   ))}
                 </div>
-                <div className="space-y-3 rounded-2xl border border-border/60 bg-elevated/40 p-6 backdrop-blur-sm">
+                <div className="space-y-3 rounded-2xl border border-border/60 bg-elevated/80 p-6">
                   <p className="eyebrow text-accent">Currently</p>
                   <p className="leading-relaxed text-muted-foreground text-sm md:text-base">
                     I&apos;m still figuring out exactly where I want to go
@@ -362,12 +350,11 @@ export default function Page() {
         <FadeUp>
           <div className="space-y-8">
             <header className="space-y-4">
-              <SectionEyebrow index="04" label="Connect" />
+              <SectionEyebrow index="04" label="Contact" />
               <h2 className={sectionHeading}>Say hi.</h2>
               <p className={sectionIntro}>
-                I&apos;m looking for internships where I can actually build
-                things, learn from people who know more than me, and probably
-                break a few things along the way.
+                Looking for internships or entry-level roles where I can ship
+                real code and learn from experienced engineers.
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2 text-sm">
                 <a
@@ -394,7 +381,7 @@ export default function Page() {
               </div>
             </header>
 
-            <div className="rounded-2xl border border-border/80 bg-elevated/50 p-6 backdrop-blur-sm shadow-[var(--card-shadow)] sm:p-8">
+            <div className="rounded-2xl border border-border/80 bg-elevated/85 p-6 shadow-[var(--card-shadow)] sm:p-8">
               <ContactForm />
             </div>
 
@@ -415,7 +402,7 @@ export default function Page() {
 
           {/* Center — copyright */}
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/60">
-            © {new Date().getFullYear()} · Crafted in Chennai
+            © {new Date().getFullYear()} Shaik Suhaib · Chennai
           </p>
 
           {/* Back to top */}

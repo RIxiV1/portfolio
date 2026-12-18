@@ -37,7 +37,7 @@ export function ProjectCard({
   return (
     <article
       className={cn(
-        'group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-elevated/50 backdrop-blur-md transition-all duration-300 hover:border-accent/40 hover:-translate-y-1 hover:shadow-2xl shadow-[var(--card-shadow)]',
+        'group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-elevated/85 transition-[transform,border-color] duration-200 hover:border-accent/40 hover:-translate-y-0.5 shadow-[var(--card-shadow)]',
         compact ? 'p-4 sm:p-5' : 'p-5 sm:p-6',
       )}
     >
@@ -65,9 +65,9 @@ export function ProjectCard({
           {/* Hover Overlay Button */}
           <Link
             href={`/projects/${p.slug}`}
-            className="absolute inset-0 z-10 flex items-center justify-center bg-background/20 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover/media:opacity-100"
+            className="absolute inset-0 z-10 flex items-center justify-center bg-background/40 opacity-0 transition-opacity duration-200 group-hover/media:opacity-100"
           >
-            <span className="flex items-center gap-1.5 rounded-full border border-border/80 bg-elevated/95 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-foreground shadow-xl">
+            <span className="flex items-center gap-1.5 rounded-full border border-border/80 bg-elevated px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-foreground shadow-lg">
               Case Study <ArrowUpRight className="h-3.5 w-3.5" />
             </span>
           </Link>
@@ -80,10 +80,7 @@ export function ProjectCard({
           </span>
           {p.status && (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-positive/30 bg-positive/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest text-positive font-semibold">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inset-0 rounded-full bg-positive/60 motion-safe:animate-ping" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-positive" />
-              </span>
+              <span className="h-1.5 w-1.5 rounded-full bg-positive" />
               {p.status}
             </span>
           )}

@@ -98,7 +98,7 @@ export function ContactForm() {
         transition={{ duration: 0.25 }}
         role="status"
         aria-live="polite"
-        className="space-y-5 border border-accent/30 bg-accent/[0.04] p-6"
+        className="space-y-5 rounded-xl border border-accent/30 bg-accent/[0.04] p-6"
       >
         <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
           <Check className="h-3.5 w-3.5" />
@@ -252,7 +252,7 @@ export function ContactForm() {
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: 0.18 }}
             role="alert"
-            className="flex items-start gap-3 border border-error/30 bg-error/[0.06] p-4 text-sm"
+            className="flex items-start gap-3 rounded-xl border border-error/30 bg-error/[0.06] p-4 text-sm"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-error" />
             <div className="flex-1 space-y-2">
@@ -280,10 +280,10 @@ export function ContactForm() {
         disabled={submitting}
         aria-busy={submitting}
         className={cn(
-          'group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300',
+          'group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200',
           submitting
             ? 'cursor-not-allowed bg-muted text-muted-foreground'
-            : 'bg-accent text-accent-foreground hover:bg-accent-strong hover:shadow-[0_10px_30px_-10px_var(--accent)]',
+            : 'bg-accent text-accent-foreground hover:bg-accent-strong',
         )}
       >
         {submitting ? (

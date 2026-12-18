@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight, Sparkles } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { siteConfig } from '@/data/site'
 import { FadeUp } from '@/components/ui/fade-up'
 import { ProjectsGrid } from '@/components/ui/work-stack-link'
@@ -64,7 +64,7 @@ export default function ProjectsPage() {
               </span>
               <span className="h-px w-8 bg-border" aria-hidden="true" />
               <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                Curated Index
+                Projects
               </span>
             </div>
 
@@ -96,10 +96,10 @@ export default function ProjectsPage() {
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
                   className={cn(
-                    'inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs transition-all duration-200',
+                    'inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs transition-colors duration-200',
                     isSelected
-                      ? 'bg-foreground text-background font-semibold shadow-md'
-                      : 'border border-border/80 bg-elevated/40 text-muted-foreground hover:bg-elevated hover:text-foreground',
+                      ? 'bg-foreground text-background font-semibold shadow-sm'
+                      : 'border border-border/80 bg-elevated/70 text-muted-foreground hover:bg-elevated hover:text-foreground',
                   )}
                 >
                   <span>{cat}</span>
@@ -126,30 +126,6 @@ export default function ProjectsPage() {
           animate
           className="pt-10"
         />
-
-        {/* Creative Callout Banner */}
-        <FadeUp delay={0.2}>
-          <div className="mt-20 rounded-2xl border border-border/70 bg-elevated/40 p-8 text-center backdrop-blur-sm space-y-4">
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-accent mx-auto">
-              <Sparkles className="h-5 w-5" />
-            </div>
-            <h3 className="font-display text-2xl font-semibold text-foreground">
-              Want to see how these were engineered?
-            </h3>
-            <p className="max-w-md mx-auto text-sm text-muted-foreground">
-              Every project has a complete writeup covering the actual problem,
-              architectural decisions, and what broke along the way.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-xs font-medium text-accent-foreground shadow-sm transition-colors hover:bg-accent-strong"
-              >
-                Discuss a Project <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </div>
-        </FadeUp>
       </div>
     </main>
   )

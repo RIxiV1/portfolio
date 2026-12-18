@@ -1,7 +1,7 @@
 'use client'
 
 import { type ReactNode } from 'react'
-import { motion, useReducedMotion, type Variants } from 'motion/react'
+import { motion, type Variants } from 'motion/react'
 
 const EASE = [0.21, 0.47, 0.32, 0.98] as const
 
@@ -23,8 +23,6 @@ export function Stagger({
   children: ReactNode
   className?: string
 }) {
-  const reduce = useReducedMotion()
-  if (reduce) return <div className={className}>{children}</div>
   return (
     <motion.div
       className={className}
@@ -44,8 +42,6 @@ export function StaggerItem({
   children: ReactNode
   className?: string
 }) {
-  const reduce = useReducedMotion()
-  if (reduce) return <div className={className}>{children}</div>
   return (
     <motion.div className={className} variants={item}>
       {children}

@@ -6,8 +6,6 @@ import {
   ArrowUpRight,
   Briefcase,
   GraduationCap,
-  Lightbulb,
-  Terminal,
   ChevronDown,
   CheckCircle2,
 } from 'lucide-react'
@@ -32,22 +30,21 @@ export default function JourneyPage() {
           <div className="space-y-4 max-w-3xl">
             <div className="flex items-center gap-3">
               <span className="font-mono text-xs uppercase tracking-widest text-accent">
-                02 / Journey
+                02 / Experience
               </span>
               <span className="h-px w-8 bg-border" aria-hidden="true" />
               <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                Background &amp; Philosophy
+                Work &amp; Education
               </span>
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground">
-              Where I&apos;ve Been &amp; How I Think
+              Where I&apos;ve Been
             </h1>
 
             <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
-              I&apos;m an Information Technology undergraduate in Chennai who
-              likes building software, experimenting with AI workflows, and
-              figuring out what makes products actually useful.
+              An Information Technology undergrad in Chennai building web apps,
+              browser extensions, and small AI tools.
             </p>
           </div>
         </FadeUp>
@@ -74,7 +71,7 @@ export default function JourneyPage() {
                     <div className="h-1.5 w-1.5 rounded-full bg-accent" />
                   </div>
 
-                  <div className="rounded-2xl border border-border/80 bg-elevated/50 p-6 md:p-7 backdrop-blur-md transition-all duration-300 hover:border-accent/40 hover:shadow-[var(--card-shadow)]">
+                  <div className="rounded-2xl border border-border/80 bg-elevated/85 p-6 md:p-7 transition-colors duration-200 hover:border-accent/40 shadow-[var(--card-shadow)]">
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                       <h3 className="font-display text-lg font-semibold text-foreground">
                         {item.role}
@@ -93,45 +90,25 @@ export default function JourneyPage() {
                       {item.description}
                     </p>
 
-                    {(item as any).details && (
+                    {item.actions && item.actions.length > 0 && (
                       <details
                         className="group mt-5 border-t border-border/50 pt-4"
                         open
                       >
                         <summary className="cursor-pointer text-xs font-mono uppercase tracking-widest text-accent hover:underline focus:outline-none flex items-center gap-1 list-none [&::-webkit-details-marker]:hidden font-semibold">
-                          Breakdown &amp; Key Learnings{' '}
+                          What I worked on{' '}
                           <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
                         </summary>
-                        <div className="mt-4 space-y-4 text-sm text-muted-foreground">
-                          <div className="space-y-2">
-                            <h4 className="font-medium text-foreground text-xs uppercase font-mono tracking-wider">
-                              What I actually did
-                            </h4>
-                            <ul className="space-y-2">
-                              {(item as any).details.actions.map(
-                                (action: string, idx: number) => (
-                                  <li
-                                    key={idx}
-                                    className="flex items-start gap-2"
-                                  >
-                                    <CheckCircle2 className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-                                    <span className="text-foreground/90">
-                                      {action}
-                                    </span>
-                                  </li>
-                                ),
-                              )}
-                            </ul>
-                          </div>
-                          <div className="rounded-xl border border-border/60 bg-muted/30 p-4 space-y-1">
-                            <h4 className="font-mono text-[11px] uppercase tracking-wider text-accent font-semibold">
-                              Biggest Takeaway
-                            </h4>
-                            <p className="text-foreground/90 font-medium">
-                              {(item as any).details.learned}
-                            </p>
-                          </div>
-                        </div>
+                        <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                          {item.actions.map((action) => (
+                            <li key={action} className="flex items-start gap-2">
+                              <CheckCircle2 className="h-4 w-4 text-accent shrink-0 mt-0.5" />
+                              <span className="text-foreground/90">
+                                {action}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
                       </details>
                     )}
                   </div>
@@ -146,7 +123,7 @@ export default function JourneyPage() {
                   <GraduationCap className="h-2.5 w-2.5 text-accent" />
                 </div>
 
-                <div className="rounded-2xl border border-border/80 bg-elevated/40 p-6 backdrop-blur-sm flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div className="rounded-2xl border border-border/80 bg-elevated/80 p-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div className="space-y-1">
                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent font-semibold">
                       Undergraduate Degree
@@ -167,95 +144,15 @@ export default function JourneyPage() {
           </div>
         </div>
 
-        {/* Product & Engineering Philosophy */}
-        <div className="mt-24 space-y-10">
-          <FadeUp>
-            <div className="space-y-2">
-              <span className="font-mono text-xs uppercase tracking-widest text-accent">
-                Principles
-              </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-foreground">
-                How I Approach Building Things
-              </h2>
-            </div>
-          </FadeUp>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <FadeUp delay={0.05}>
-              <div className="rounded-2xl border border-border/70 bg-elevated/40 p-6 backdrop-blur-sm space-y-3 h-full flex flex-col justify-between">
-                <div className="space-y-2">
-                  <span className="font-mono text-xs text-accent">01</span>
-                  <h3 className="font-display text-lg font-semibold text-foreground">
-                    Talk through the problem first
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Building something is easy compared to deciding what should
-                    be built. I prefer sketching out user flows and talking
-                    through edge cases before jumping straight to code.
-                  </p>
-                </div>
-              </div>
-            </FadeUp>
-
-            <FadeUp delay={0.1}>
-              <div className="rounded-2xl border border-border/70 bg-elevated/40 p-6 backdrop-blur-sm space-y-3 h-full flex flex-col justify-between">
-                <div className="space-y-2">
-                  <span className="font-mono text-xs text-accent">02</span>
-                  <h3 className="font-display text-lg font-semibold text-foreground">
-                    Make it work out of the box
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Tools shouldn&apos;t be dead weight until you hand over an
-                    API key or credit card. Software should be useful right out
-                    of the box, with extra keys or setup staying optional.
-                  </p>
-                </div>
-              </div>
-            </FadeUp>
-
-            <FadeUp delay={0.15}>
-              <div className="rounded-2xl border border-border/70 bg-elevated/40 p-6 backdrop-blur-sm space-y-3 h-full flex flex-col justify-between">
-                <div className="space-y-2">
-                  <span className="font-mono text-xs text-accent">03</span>
-                  <h3 className="font-display text-lg font-semibold text-foreground">
-                    Security by architecture, not trust
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Whether it&apos;s isolating user tables with PostgreSQL
-                    Row-Level Security or processing health reports client-side
-                    with OCR, privacy should be structurally enforced.
-                  </p>
-                </div>
-              </div>
-            </FadeUp>
-
-            <FadeUp delay={0.2}>
-              <div className="rounded-2xl border border-border/70 bg-elevated/40 p-6 backdrop-blur-sm space-y-3 h-full flex flex-col justify-between">
-                <div className="space-y-2">
-                  <span className="font-mono text-xs text-accent">04</span>
-                  <h3 className="font-display text-lg font-semibold text-foreground">
-                    Learn by breaking things
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    I don&apos;t pretend to know everything upfront. I prototype
-                    quickly, see where the system bottlenecks or crashes, and
-                    iterate until it runs smoothly and reliably.
-                  </p>
-                </div>
-              </div>
-            </FadeUp>
-          </div>
-        </div>
-
         {/* Quick Connect CTA */}
         <FadeUp delay={0.25}>
-          <div className="mt-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 rounded-2xl border border-border/80 bg-elevated/50 p-8 backdrop-blur-md">
+          <div className="mt-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 rounded-2xl border border-border/80 bg-elevated/85 p-8">
             <div className="space-y-1">
               <h3 className="font-display text-xl font-semibold text-foreground">
-                Interested in working together?
+                Looking for an intern or junior dev?
               </h3>
               <p className="text-sm text-muted-foreground">
-                I am available for internships and new job opportunities.
+                I&apos;m open to internships and entry-level roles.
               </p>
             </div>
             <Link
